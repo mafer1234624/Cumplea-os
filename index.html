@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Cumpleaños — Alejandra y Julian</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .pantalla {
+            display: none;
+        }
+        .pantalla.activa {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla 1 -->
+    <div id="pantalla1" class="pantalla activa">
+        <div class="Invitacion">
+            <h1><center>Ha llegado esto para ti</center></h1>
+            <center><img src="ale.gif" alt="center" width="300" height="200"></center>
+            <center>
+                <button type="button" class="btn" onclick="mostrarPantalla(2)">
+                    Leer Invitación
+                </button>
+            </center>
+        </div>
+    </div>
+
+    <!-- Pantalla 2 -->
+    <div id="pantalla2" class="pantalla">
+        <div class="Invitacion">
+            <h1>🎉¡Estás invitado!🎉</h1>
+            <h2>Cumpleaños de Ale y Julian</h2>
+            <p><strong>Fecha:</strong> 17 de Agosto de 2025</p>
+            <p><strong>Hora:</strong> 1:00 p.m.</p> 
+            <p><strong>Lugar:</strong> Sor Juana Inés de la Cruz N.390</p>
+            <center>
+                <button type="button" class="btn" onclick="mostrarPantalla(1)">
+                    Anterior
+                </button>
+            </center>
+        </div>
+    </div>
+
+    <script>
+        function mostrarPantalla(num) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(`pantalla${num}`).classList.add('activa');
+        }
+    </script>
+</body>
+</html>
